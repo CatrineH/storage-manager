@@ -29,9 +29,4 @@
     "typescript": "^5",
 
   }
-      {
-  "prisma": {
-    "seed": "tsx prisma/seed.ts"
-  }
-}
 }
