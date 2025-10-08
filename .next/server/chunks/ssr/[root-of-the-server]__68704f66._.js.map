@@ -1,0 +1,8 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":"","debugId":null}},
+    {"offset": {"line": 19, "column": 0}, "map": {"version":3,"sources":["file:///Users/cat/Developer/Next%20productions/storage-manager/stack/server.tsx"],"sourcesContent":["import \"server-only\";\n\nimport { StackServerApp } from \"@stackframe/stack\";\n\nexport const stackServerApp = new StackServerApp({\n  tokenStore: \"nextjs-cookie\",\n});\n"],"names":[],"mappings":";;;;AAAA;AAEA;;;AAEO,MAAM,iBAAiB,IAAI,oOAAc,CAAC;IAC/C,YAAY;AACd","debugId":null}},
+    {"offset": {"line": 34, "column": 0}, "map": {"version":3,"sources":["file:///Users/cat/Developer/Next%20productions/storage-manager/app/sign-in/page.tsx"],"sourcesContent":["import { SignIn } from \"@stackframe/stack\";\nimport Link from \"next/link\";\nimport { stackServerApp } from \"@/stack/server\";\nimport { redirect } from \"next/navigation\";\n\nexport default async function SignInPage() {\n  const user = await stackServerApp.getUser();\n  if (user) {\n    redirect(\"/desktop\");\n  }\n  return (\n    <div className=\"min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-red-100\">\n      <div className=\"max-w-md w-full space-y-8\">\n        <SignIn />\n        <Link href=\"/\"> Go Back Home</Link>\n      </div>\n    </div>\n  );\n}\n"],"names":[],"mappings":";;;;;AAAA;AACA;AACA;AACA;AAAA;;;;;;AAEe,eAAe;IAC5B,MAAM,OAAO,MAAM,kIAAc,CAAC,OAAO;IACzC,IAAI,MAAM;QACR,IAAA,iMAAQ,EAAC;IACX;IACA,qBACE,8OAAC;QAAI,WAAU;kBACb,cAAA,8OAAC;YAAI,WAAU;;8BACb,8OAAC,kMAAM;;;;;8BACP,8OAAC,uKAAI;oBAAC,MAAK;8BAAI;;;;;;;;;;;;;;;;;AAIvB","debugId":null}}]
+}
