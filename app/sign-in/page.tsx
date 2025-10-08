@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 export default async function SignInPage() {
   const user = await stackServerApp.getUser();
   if (user) {
-    redirect("/dashboard");
+    redirect("/desktop");
   }
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-50 to-red-100">
