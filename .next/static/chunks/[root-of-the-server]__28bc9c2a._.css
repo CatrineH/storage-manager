@@ -140,7 +140,6 @@
     --color-blue-600: #155dfc;
     --color-purple-50: #faf5ff;
     --color-purple-100: #f3e8ff;
-    --color-purple-200: #e9d5ff;
     --color-purple-300: #d9b3ff;
     --color-purple-600: #9810fa;
     --color-purple-700: #8200da;
@@ -194,7 +193,6 @@
       --color-blue-600: color(display-p3 .174493 .358974 .950247);
       --color-purple-50: color(display-p3 .977045 .961759 .996715);
       --color-purple-100: color(display-p3 .945034 .910569 .992972);
-      --color-purple-200: color(display-p3 .901181 .835978 .992237);
       --color-purple-300: color(display-p3 .829394 .703737 .996084);
       --color-purple-600: color(display-p3 .546729 .130167 .94439);
       --color-purple-700: color(display-p3 .465298 .0652579 .824397);
@@ -222,7 +220,6 @@
       --color-blue-600: lab(44.0605% 29.0279 -86.0352);
       --color-purple-50: lab(97.1627% 2.99937 -4.13398);
       --color-purple-100: lab(93.3333% 6.97437 -9.83434);
-      --color-purple-200: lab(87.8405% 13.4282 -18.7159);
       --color-purple-300: lab(78.3298% 26.2195 -34.9499);
       --color-purple-600: lab(43.0295% 75.21 -86.5669);
       --color-purple-700: lab(36.1758% 69.8525 -80.0381);
@@ -675,10 +672,6 @@
     margin-bottom: calc(var(--spacing) * 2);
   }
 
-  .mb-3 {
-    margin-bottom: calc(var(--spacing) * 3);
-  }
-
   .mb-4 {
     margin-bottom: calc(var(--spacing) * 4);
   }
@@ -727,10 +720,6 @@
     height: calc(var(--spacing) * 5);
   }
 
-  .h-7 {
-    height: calc(var(--spacing) * 7);
-  }
-
   .h-10 {
     height: calc(var(--spacing) * 10);
   }
@@ -749,10 +738,6 @@
 
   .w-5 {
     width: calc(var(--spacing) * 5);
-  }
-
-  .w-7 {
-    width: calc(var(--spacing) * 7);
   }
 
   .w-10 {
@@ -989,18 +974,6 @@
     border-color: var(--color-gray-500);
   }
 
-  .border-gray-600 {
-    border-color: var(--color-gray-600);
-  }
-
-  .border-gray-700 {
-    border-color: var(--color-gray-700);
-  }
-
-  .border-gray-800 {
-    border-color: var(--color-gray-800);
-  }
-
   .border-purple-600 {
     border-color: var(--color-purple-600);
   }
@@ -1031,10 +1004,6 @@
 
   .bg-purple-100 {
     background-color: var(--color-purple-100);
-  }
-
-  .bg-purple-200 {
-    background-color: var(--color-purple-200);
   }
 
   .bg-purple-300 {

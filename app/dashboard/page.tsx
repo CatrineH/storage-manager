@@ -23,7 +23,13 @@ export default async function DashboardPage() {
     }),
   ]);
 
-  const totalValue = allProducts.reduce(
+  const allProducts = await prisma.product.findMany({
+    where: { userId },
+    select: { price: true, quantity: true, createdAt: true },
+  });
+
+  // ---- Totalverdi: gi reduce en number-akkumulator
+  const totalValue = allProducts.reduce<number>(
     (sum, product) => sum + Number(product.price) * Number(product.quantity),
     0
   );
@@ -46,7 +52,7 @@ export default async function DashboardPage() {
 
   const now = new Date();
   const weeklyProductsData = [];
-
+  // ---- Ukeberegning
   for (let i = 11; i >= 0; i--) {
     const weekStart = new Date(now);
     weekStart.setDate(weekStart.getDate() - i * 7);
@@ -54,22 +60,19 @@ export default async function DashboardPage() {
 
     const weekEnd = new Date(weekStart);
     weekEnd.setDate(weekEnd.getDate() + 6);
-    weekStart.setHours(23, 59, 59, 999);
+    weekEnd.setHours(23, 59, 59, 999);
 
     const weekLabel = `${String(weekStart.getMonth() + 1).padStart(
       2,
       "0"
-    )}/${String(weekStart.getDate() + 1).padStart(2, "0")}`;
+    )}/${String(weekStart.getDate()).padStart(2, "0")}`;
 
     const weekProducts = allProducts.filter((product) => {
       const productDate = new Date(product.createdAt);
       return productDate >= weekStart && productDate <= weekEnd;
     });
 
-    weeklyProductsData.push({
-      week: weekLabel,
-      products: weekProducts.length,
-    });
+    weeklyProductsData.push({ week: weekLabel, products: weekProducts.length });
   }
 
   const recent = await prisma.product.findMany({
