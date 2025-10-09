@@ -125,7 +125,7 @@ export default async function DashboardPage() {
                 <div className="text-sm text-gray-600">Total verdi</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-xs text-green-600">
-                    +${Number(totalValue).toFixed(0)}
+                    +kr {Number(totalValue).toFixed(0)}
                   </span>
                   <TrendingUp className="w-3 h-3 text-green-600 ml-1" />
                 </div>
@@ -137,8 +137,8 @@ export default async function DashboardPage() {
                 </div>
                 <div className="text-sm text-gray-600">Lav beholdning</div>
                 <div className="flex items-center justify-center mt-1">
-                  <span className="text-xs text-green-600">+{lowStock}</span>
-                  <TrendingUp className="w-3 h-3 text-green-600 ml-1" />
+                  <span className="text-xs text-red-600">-{lowStock}</span>
+                  <TrendingUp className="w-3 h-3 text-red-600 ml-1" />
                 </div>
               </div>
             </div>
@@ -147,7 +147,9 @@ export default async function DashboardPage() {
           {/* Iventory over time */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2>Nye produkter denne uken</h2>
+              <h2 className="text-lg font-semibold text-gray-900">
+                Nye produkter denne uken
+              </h2>
             </div>
             <div className="h-48">
               <ProductsChart data={weeklyProductsData} />
@@ -236,13 +238,13 @@ export default async function DashboardPage() {
             <div className="mt-6 space-y-2">
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-purple-200" />
+                  <div className="w-3 h-3 rounded-full bg-purple-600" />
                   <span>På lager ({inStockPercentage}%)</span>
                 </div>
               </div>
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <div className="flex items-center space-x-2">
-                  <div className="w-3 h-3 rounded-full bg-purple-600" />
+                  <div className="w-3 h-3 rounded-full bg-purple-300" />
                   <span>Lav status ({lowStockPercentage}%)</span>
                 </div>
               </div>
