@@ -1,4 +1,5 @@
 {
+  "/add-product/page": "app/add-product/page.js",
   "/dashboard/page": "app/dashboard/page.js",
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/handler/[...stack]/page": "app/handler/[...stack]/page.js",

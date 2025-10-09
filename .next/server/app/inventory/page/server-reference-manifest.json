@@ -29,6 +29,21 @@
       },
       "exportedName": "deleteProduct",
       "filename": "lib/products.ts"
+    },
+    "406dfeb35090dbbbe45edf4550b200e8b05668e6fd": {
+      "workers": {
+        "app/inventory/page": {
+          "moduleId": "[project]/.next-internal/server/app/inventory/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/inventory/page.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/products.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "createProduct",
+          "filename": "lib/products.ts"
+        }
+      },
+      "layer": {
+        "app/inventory/page": "rsc"
+      },
+      "exportedName": "createProduct",
+      "filename": "lib/products.ts"
     }
   },
   "edge": {}
