@@ -1,4 +1,6 @@
-import { BarChart3, Link, Package, Plus, Settings } from "lucide-react";
+import { UserButton } from "@stackframe/stack";
+import { BarChart3, Package, Plus, Settings } from "lucide-react";
+import Link from "next/link";
 
 export default function Sidebar({
   currentPath = "/dashboard",
@@ -17,13 +19,13 @@ export default function Sidebar({
       <div className="mb-8">
         <div className="flex items-center space-x-2 mb-4">
           <BarChart3 className="w-10 h-10" />
-          <span className="text-lg font-semibold">Ditt Lager</span>
+          <span className="text-lg font-semibold">Firma AS</span>
         </div>
       </div>
 
       <nav className="space-y-1">
         <div className="text-sm font-semibold text-gray-400 uppercase">
-          Lager
+          Din beholdning
         </div>
         {navigation.map((item, key) => {
           const IconComponent = item.icon;
@@ -32,7 +34,11 @@ export default function Sidebar({
             <Link
               href={item.href}
               key={key}
-              className={`flex items-center space-x-3 py-2 rounded-lg`}
+              className={`flex items-center space-x-3 py-2 px-3 rounded-lg ${
+                isActive
+                  ? "bg-purple-100 text-gray-800"
+                  : "hover:bg-gray-800 text-gray-300"
+              }`}
             >
               <IconComponent className="w-5 h-5" />
               <span className="text-sm">{item.name}</span>
@@ -40,6 +46,11 @@ export default function Sidebar({
           );
         })}
       </nav>
+      <div className="absolute bottom-0 left-0 right-0 p-6 border-t border-gray-500 ">
+        <div className="flex items-center justify-between">
+          <UserButton showUserInfo />
+        </div>
+      </div>
     </div>
   );
 }
