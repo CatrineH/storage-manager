@@ -1,5 +1,5 @@
-import ProductsChart from "@/components/products-chart";
-import Sidebar from "@/components/sidebar";
+import ProductsChart from "@/app/components/product-chart";
+import Sidebar from "@/app/components/sidebar";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { TrendingUp } from "lucide-react";
@@ -32,6 +32,7 @@ export default async function DashboardPage() {
   const lowStockCount = allProducts.filter(
     (p) => Number(p.quantity) <= 5 && Number(p.quantity) >= 1
   ).length;
+
   const outOfStockCount = allProducts.filter(
     (p) => Number(p.quantity) === 0
   ).length;
@@ -101,14 +102,14 @@ export default async function DashboardPage() {
           {/* Key Metrics */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <h2 className="text-lg font-semibold text-gray-900 mb-6">
-              Key Metrics
+              Statistikk
             </h2>
             <div className="grid grid-cols-3 gap-6">
               <div className="text-center">
                 <div className="text-3xl font-bold text-gray-900">
                   {totalProducts}
                 </div>
-                <div className="text-sm text-gray-600">Total Products</div>
+                <div className="text-sm text-gray-600">Total Produkter</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-xs text-green-600">
                     +{totalProducts}
@@ -119,9 +120,9 @@ export default async function DashboardPage() {
 
               <div className="text-center">
                 <div className="text-3xl font-bold text-gray-900">
-                  ${Number(totalValue).toFixed(0)}
+                  Kr {Number(totalValue).toFixed(0)}
                 </div>
-                <div className="text-sm text-gray-600">Total Value</div>
+                <div className="text-sm text-gray-600">Total verdi</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-xs text-green-600">
                     +${Number(totalValue).toFixed(0)}
@@ -134,7 +135,7 @@ export default async function DashboardPage() {
                 <div className="text-3xl font-bold text-gray-900">
                   {lowStock}
                 </div>
-                <div className="text-sm text-gray-600">Low Stock</div>
+                <div className="text-sm text-gray-600">Lav beholdning</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-xs text-green-600">+{lowStock}</span>
                   <TrendingUp className="w-3 h-3 text-green-600 ml-1" />
@@ -146,7 +147,7 @@ export default async function DashboardPage() {
           {/* Iventory over time */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2>New products per week</h2>
+              <h2>Nye produkter denne uken</h2>
             </div>
             <div className="h-48">
               <ProductsChart data={weeklyProductsData} />
@@ -197,7 +198,7 @@ export default async function DashboardPage() {
                     <div
                       className={`text-sm font-medium ${textColors[stockLevel]}`}
                     >
-                      {product.quantity} units
+                      {product.quantity} stk
                     </div>
                   </div>
                 );
@@ -209,7 +210,7 @@ export default async function DashboardPage() {
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-lg font-semibold text-gray-900">
-                Efficiency
+                Effektivitet
               </h2>
             </div>
             <div className="flex items-center justify-center">
@@ -227,7 +228,7 @@ export default async function DashboardPage() {
                     <div className="text-2xl font-bold text-gray-900">
                       {inStockPercentage}%
                     </div>
-                    <div className="text-sm text-gray-600">In Stock</div>
+                    <div className="text-sm text-gray-600">På lager</div>
                   </div>
                 </div>
               </div>
@@ -236,19 +237,19 @@ export default async function DashboardPage() {
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-purple-200" />
-                  <span>In Stock ({inStockPercentage}%)</span>
+                  <span>På lager ({inStockPercentage}%)</span>
                 </div>
               </div>
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-purple-600" />
-                  <span>Low Stock ({lowStockPercentage}%)</span>
+                  <span>Lav status ({lowStockPercentage}%)</span>
                 </div>
               </div>
               <div className="flex items-center justify-between text-sm text-gray-600">
                 <div className="flex items-center space-x-2">
                   <div className="w-3 h-3 rounded-full bg-gray-200" />
-                  <span>Out of Stock ({outOfStockPercentage}%)</span>
+                  <span>Utsolgt ({outOfStockPercentage}%)</span>
                 </div>
               </div>
             </div>
