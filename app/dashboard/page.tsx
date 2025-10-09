@@ -23,11 +23,6 @@ export default async function DashboardPage() {
     }),
   ]);
 
-  const allProducts = await prisma.product.findMany({
-    where: { userId },
-    select: { price: true, quantity: true, createdAt: true },
-  });
-
   // ---- Totalverdi: gi reduce en number-akkumulator
   const totalValue = allProducts.reduce<number>(
     (sum, product) => sum + Number(product.price) * Number(product.quantity),
