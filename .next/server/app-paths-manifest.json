@@ -5,5 +5,6 @@
   "/favicon.ico/route": "app/favicon.ico/route.js",
   "/handler/[...stack]/page": "app/handler/[...stack]/page.js",
   "/inventory/page": "app/inventory/page.js",
-  "/page": "app/page.js"
+  "/page": "app/page.js",
+  "/settings/page": "app/settings/page.js"
 }
