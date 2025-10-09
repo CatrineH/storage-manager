@@ -7,27 +7,45 @@ export default async function dashboardPage() {
   const user = await getCurrentUser();
   const userId = user.id;
 
+  const [] = await Promise.all([
+    prisma.product.count({ where: { userId } }),
+    prisma.product.count({
+      where: {
+        userId,
+        lowStockAt: { not: null },
+        quantity: { lte: 5 },
+      },
+    }),
+    prisma.product.findMany({
+      where: { userId },
+      select: { price: true, quantity: true, createdAt: true },
+    }),
+  ]);
+
   const totalProducts = await prisma.product.count({ where: { userId } });
   const lowStock = await prisma.product.count({
     where: {
       userId,
+      lowStockAt: { not: null },
+      quantity: { lte: 5 },
     },
-  });
-  const recent = await prisma.product.findMany({
-    where: { userId },
-    orderBy: { createdAt: "desc" },
-    take: 5,
   });
 
   const allProducts = await prisma.product.findMany({
     where: { userId },
     select: { price: true, quantity: true, createdAt: true },
   });
+
   const totalValue = allProducts.reduce(
     (sum, product) => sum + Number(product.price) * Number(product.quantity),
     0
   );
 
+  const recent = await prisma.product.findMany({
+    where: { userId },
+    orderBy: { createdAt: "desc" },
+    take: 5,
+  });
   return (
     <div className="min-h-screen bg-gray-50">
       <Sidebar currentPath="/dashboard" />
@@ -73,12 +91,10 @@ export default async function dashboardPage() {
                 <div className="text-3xl- font-bold text-grey-900">
                   {totalProducts}
                 </div>
-                <div className="text-sm text-gray-600">
-                  Lagerbeholdning verdi
-                </div>
+                <div className="text-sm text-gray-600">Verdi beholdning</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-sm text-green-600">
-                    +${Number(totalValue).toFixed(0)}
+                    +kr{Number(totalValue).toFixed(0)}
                   </span>
                   <TrendingUp className="w-3 h-3 text-green-600 ml-1" />
                 </div>
@@ -88,12 +104,12 @@ export default async function dashboardPage() {
             <div className="grid grid-cols-3 gap-6">
               <div className="text-center">
                 <div className="text-3xl- font-bold text-grey-900">
-                  {totalProducts}
+                  {lowStock}
                 </div>
-                <div className="text-sm text-gray-600">Alle Produkter</div>
+                <div className="text-sm text-gray-600">Få varer på lager</div>
                 <div className="flex items-center justify-center mt-1">
                   <span className="text-sm text-green-600">
-                    +${Number(totalValue).toFixed(0)}
+                    +{Number(lowStock).toFixed(0)}
                   </span>
                   <TrendingUp className="w-3 h-3 text-green-600 ml-1" />
                 </div>
