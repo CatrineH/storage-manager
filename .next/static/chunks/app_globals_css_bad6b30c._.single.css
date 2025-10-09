@@ -45,6 +45,7 @@
     --color-red-900: #82181a;
     --color-yellow-600: #cd8900;
     --color-green-600: #00a544;
+    --color-blue-600: #155dfc;
     --color-purple-50: #faf5ff;
     --color-purple-100: #f3e8ff;
     --color-purple-200: #e9d5ff;
@@ -97,6 +98,7 @@
       --color-red-900: color(display-p3 .466906 .133198 .12139);
       --color-yellow-600: color(display-p3 .776342 .542492 .041709);
       --color-green-600: color(display-p3 .243882 .640824 .294808);
+      --color-blue-600: color(display-p3 .174493 .358974 .950247);
       --color-purple-50: color(display-p3 .977045 .961759 .996715);
       --color-purple-100: color(display-p3 .945034 .910569 .992972);
       --color-purple-200: color(display-p3 .901181 .835978 .992237);
@@ -124,6 +126,7 @@
       --color-red-900: lab(28.5139% 44.5539 29.0463);
       --color-yellow-600: lab(62.7799% 22.4197 86.1544);
       --color-green-600: lab(59.0978% -58.6621 41.2579);
+      --color-blue-600: lab(44.0605% 29.0279 -86.0352);
       --color-purple-50: lab(97.1627% 2.99937 -4.13398);
       --color-purple-100: lab(93.3333% 6.97437 -9.83434);
       --color-purple-200: lab(87.8405% 13.4282 -18.7159);
@@ -887,6 +890,10 @@
 
   .border-purple-600 {
     border-color: var(--color-purple-600);
+  }
+
+  .bg-blue-600 {
+    background-color: var(--color-blue-600);
   }
 
   .bg-gray-50 {

@@ -85,7 +85,7 @@ export default function Pagination({
             href={getPageUrl(pageNumber)}
             className={`px-3 py-2 text-sm font-medium rounded-lg ${
               isCurrentPage
-                ? "bg-purple-600 text-white"
+                ? "bg-blue-600 text-white"
                 : "text-gray-700 hover:bg-gray-100 bg-white border border-gray-300"
             }`}
           >
@@ -96,7 +96,7 @@ export default function Pagination({
 
       <Link
         href={getPageUrl(currentPage + 1)}
-        className={`flex items-center px-3 py-2 text-sm font-meium rounded-lg ${
+        className={`flex items-center px-3 py-2 text-sm font-medium rounded-lg ${
           currentPage >= totalPages
             ? "text-gray-400 cursor-not-allowed bg-gray-100"
             : "text-gray-700 hover:bg-gray-100 bg-white border border-gray-300"
