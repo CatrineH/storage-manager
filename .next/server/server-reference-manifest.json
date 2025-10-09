@@ -1,5 +1,36 @@
 {
-  "node": {},
+  "node": {
+    "40663c398306f71f790ce56c21cf66c68a4824561f": {
+      "workers": {
+        "app/inventory/page": {
+          "moduleId": "[project]/.next-internal/server/app/inventory/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/inventory/page.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/products.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "$$RSC_SERVER_ACTION_0",
+          "filename": "app/inventory/page.tsx"
+        }
+      },
+      "layer": {
+        "app/inventory/page": "rsc"
+      },
+      "filename": "app/inventory/page.tsx",
+      "exportedName": "$$RSC_SERVER_ACTION_0"
+    },
+    "40178577270ab157a7f16681a724d0909277b0e27e": {
+      "workers": {
+        "app/inventory/page": {
+          "moduleId": "[project]/.next-internal/server/app/inventory/page/actions.js { ACTIONS_MODULE0 => \"[project]/app/inventory/page.tsx [app-rsc] (ecmascript)\", ACTIONS_MODULE1 => \"[project]/lib/products.ts [app-rsc] (ecmascript)\" } [app-rsc] (server actions loader, ecmascript)",
+          "async": false,
+          "exportedName": "deleteProduct",
+          "filename": "lib/products.ts"
+        }
+      },
+      "layer": {
+        "app/inventory/page": "rsc"
+      },
+      "filename": "lib/products.ts",
+      "exportedName": "deleteProduct"
+    }
+  },
   "edge": {},
   "encryptionKey": "Ecd7zfQCMM1yaSGMZQrZNJzM1XDzNB6zfs2XQnx3cg0="
 }
