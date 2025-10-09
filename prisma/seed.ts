@@ -2,12 +2,12 @@ import { PrismaClient } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  const userId = "e866a608-7776-4998-8d7b-ab4162344d7b";
+  const demoUserId = "e866a608-7776-4998-8d7b-ab4162344d7b";
 
   // Create sample products
   await prisma.product.createMany({
     data: Array.from({ length: 25 }).map((_, i) => ({
-      userId: userId,
+      userId: demoUserId,
       name: `Product ${i + 1}`,
       price: (Math.random() * 90 + 10).toFixed(2),
       quantity: Math.floor(Math.random() * 20),
@@ -17,7 +17,7 @@ async function main() {
   });
 
   console.log("Seed data created successfully!");
-  console.log(`Created 25 products for user ID: ${userId}`);
+  console.log(`Created 25 products for user ID: ${demoUserId}`);
 }
 
 main()
