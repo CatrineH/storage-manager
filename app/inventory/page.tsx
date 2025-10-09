@@ -43,8 +43,7 @@ export default async function InventoryPage({
         <div className="mb-8">
           <div className="flex items-center justify-between">
             <div>
-              <h1 className="text-sm text-gray-500">Lager beholdning </h1>
-              <p>Manage your products and track inventory levels </p>
+              <p>Håndter produkter og spor lagernivåer </p>
             </div>
           </div>
         </div>
