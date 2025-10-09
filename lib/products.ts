@@ -34,7 +34,7 @@ export async function createProduct(formData: FormData) {
   });
 
   if (!parsed.success) {
-    throw new Error("Validation failed");
+    throw new Error("Validering mislyktes");
   }
 
   try {
@@ -43,6 +43,6 @@ export async function createProduct(formData: FormData) {
     });
     redirect("/inventory");
   } catch (error) {
-    throw new Error("Failed to create product.");
+    throw new Error("Kunne ikke opprette produktet.");
   }
 }

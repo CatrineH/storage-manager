@@ -95,12 +95,13 @@ export default async function AddProductPage() {
                   placeholder="Legg til strekkode"
                 />
               </div>
+
               <div>
                 <label
                   htmlFor="lowStockAt"
                   className="block text-sm font-medium text-gray-700 mb-2"
                 >
-                  Lager status
+                  Angi lavest lagerterskel for produktet
                 </label>
                 <input
                   type="number"
