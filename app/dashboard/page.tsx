@@ -24,14 +24,11 @@ export default async function DashboardPage() {
         quantity: { lte: 5 },
       },
     }),
-    prisma.product.findMany({
-      where: { userId },
-      select: { price: true, quantity: true, createdAt: true },
-    }),
   ]);
 
-  const totalValue = allProducts.reduce<number>(
-    (sum, product) => sum + Number(product.price) * Number(product.quantity),
+  const totalValue = allProducts.reduce(
+    (sum: number, product: Pick<Product, "price" | "quantity" | "createdAt">) =>
+      sum + Number(product.price) * Number(product.quantity),
     0
   );
 
