@@ -103,7 +103,7 @@ export default async function InventoryPage({
                       kr {Number(product.price).toFixed(2)}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
-                      {product.lowStock || "_"}
+                      {product.lowStockAt || "_"}
                     </td>
                     <td className="px-6 py-4 text-sm text-gray-500">
                       {product.sku || "_"}
