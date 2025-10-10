@@ -23,7 +23,6 @@ export default async function DashboardPage() {
     }),
   ]);
 
-  // ---- Totalverdi: gi reduce en number-akkumulator
   const totalValue = allProducts.reduce<number>(
     (sum, product) => sum + Number(product.price) * Number(product.quantity),
     0
