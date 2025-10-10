@@ -2,13 +2,20 @@ import ProductsChart from "@/app/components/product-chart";
 import Sidebar from "@/app/components/sidebar";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { Product } from "@prisma/client";
 import { TrendingUp } from "lucide-react";
 
 export default async function DashboardPage() {
   const user = await getCurrentUser();
   const userId = user.id;
 
-  const [totalProducts, lowStock, allProducts] = await Promise.all([
+  const allProducts: Pick<Product, "price" | "quantity" | "createdAt">[] =
+    await prisma.product.findMany({
+      where: { userId },
+      select: { price: true, quantity: true, createdAt: true },
+    });
+
+  const [totalProducts, lowStock] = await Promise.all([
     prisma.product.count({ where: { userId } }),
     prisma.product.count({
       where: {
