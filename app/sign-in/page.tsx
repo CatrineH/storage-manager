@@ -12,7 +12,7 @@ export default async function SignInPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-green-50 to-purple-100">
       <div className="max-w-md w-full space-y-8">
         <SignIn />
-        <Link href="/"> Go Back Home</Link>
+        <Link href="/"> Gå tilbake</Link>
       </div>
     </div>
   );
