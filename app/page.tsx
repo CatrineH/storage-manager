@@ -22,13 +22,13 @@ export default async function Home() {
           <div className="flex gap-4 justify-center">
             <Link
               href="/sign-in"
-              className="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
+              className="bg-black-200 text-white px-8 py-3 rounded-lg font-semibold hover:bg-black-700 transition-colors"
             >
               Logg inn
             </Link>
             <Link
               href="#"
-              className="bg-white text-purple-600 px-8 py-3 rounded-lg font-semibold border-2 border-purple-600 hover:bg-purple-50 transition-colors"
+              className="bg-white text-black-600 px-8 py-3 rounded-lg font-semibold border-2 border-black-600 hover:bg-black-50 transition-colors"
             >
               Les mer
             </Link>

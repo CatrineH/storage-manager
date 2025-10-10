@@ -1,41 +1,11 @@
 {
   "version": 4,
-  "routes": {
-    "/favicon.ico": {
-      "initialHeaders": {
-        "cache-control": "public, max-age=0, must-revalidate",
-        "content-type": "image/x-icon",
-        "x-next-cache-tags": "_N_T_/layout,_N_T_/favicon.ico/layout,_N_T_/favicon.ico/route,_N_T_/favicon.ico"
-      },
-      "experimentalBypassFor": [
-        {
-          "type": "header",
-          "key": "next-action"
-        },
-        {
-          "type": "header",
-          "key": "content-type",
-          "value": "multipart/form-data;.*"
-        }
-      ],
-      "initialRevalidateSeconds": false,
-      "srcRoute": "/favicon.ico",
-      "dataRoute": null,
-      "allowHeader": [
-        "host",
-        "x-matched-path",
-        "x-prerender-revalidate",
-        "x-prerender-revalidate-if-generated",
-        "x-next-revalidated-tags",
-        "x-next-revalidate-tag-token"
-      ]
-    }
-  },
+  "routes": {},
   "dynamicRoutes": {},
   "notFoundRoutes": [],
   "preview": {
-    "previewModeId": "ef7d07e729e8fdfad0c853565e3a3a76",
-    "previewModeSigningKey": "cac9fb6d9a1394a2dc2589439d526ebf4b87608af89d41b3ea9574ea7a53c6f5",
-    "previewModeEncryptionKey": "097ed28502a2df64004b31145e804a38174f5bd22419987c7e7ea1a166eefe5b"
+    "previewModeId": "82ec3b79b0dff1733bf5be85e824cbe5",
+    "previewModeSigningKey": "a49f73209da10319921e2a8c3319308a43050ef972f10e478c40b6aaa1f7e322",
+    "previewModeEncryptionKey": "6ec0fe2ab64905cfbcd338aa4e8a7724403ee57d704bb95c132c886461e42020"
   }
 }
