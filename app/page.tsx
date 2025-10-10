@@ -22,7 +22,7 @@ export default async function Home() {
           <div className="flex gap-4 justify-center">
             <Link
               href="/sign-in"
-              className="bg-black-200 text-white px-8 py-3 rounded-lg font-semibold hover:bg-black-700 transition-colors"
+              className="bg-black text-white px-8 py-3 rounded-lg font-semibold hover:bg-white-700 transition-colors"
             >
               Logg inn
             </Link>
@@ -33,6 +33,9 @@ export default async function Home() {
               Les mer
             </Link>
           </div>
+          <span>
+            <p className="p-8 text-gray-400 ">*Prosjektet er under utvikling</p>
+          </span>
         </div>
       </div>
     </div>
