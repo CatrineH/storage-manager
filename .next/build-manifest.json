@@ -17,8 +17,8 @@
     "static/chunks/a6dad97d9634a72d.js"
   ],
   "lowPriorityFiles": [
-    "static/gUhGgSAmG61ycj8l_Mb1Q/_ssgManifest.js",
-    "static/gUhGgSAmG61ycj8l_Mb1Q/_buildManifest.js"
+    "static/development/_ssgManifest.js",
+    "static/development/_buildManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/c85a7d07e7b82c9a.js",
